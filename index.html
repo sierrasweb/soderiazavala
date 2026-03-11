@@ -11,10 +11,10 @@
     
     <style>
         :root {
-            /* Paleta Pure Water */
+            /* Paleta Pure Water Reforzada */
             --primary: #0284C7; 
             --primary-dark: #0369A1;
-            --primary-light: #E0F2FE;
+            --primary-light: #BAE6FD; /* Celeste más intenso para fondo */
             --soda-bubbles: #7DD3FC;
             --dark-text: #0F172A;
             --gray-text: #475569;
@@ -51,12 +51,13 @@
         .menu-toggle { display: none; flex-direction: column; cursor: pointer; gap: 6px; z-index: 1001; }
         .menu-toggle .bar { width: 30px; height: 3px; background-color: var(--primary); border-radius: 3px; transition: 0.3s; }
 
-        /* --- Hero Section con Burbujas --- */
+        /* --- Hero Section con Burbujas Resaltadas --- */
         .hero {
             padding: 160px 0 100px; 
-            background: linear-gradient(135deg, #E0F2FE 0%, #FFFFFF 100%);
+            /* Gradiente intensificado: de celeste vibrante a celeste pálido */
+            background: linear-gradient(135deg, #BAE6FD 0%, #E0F2FE 100%);
             position: relative; overflow: hidden;
-            min-height: 80vh;
+            min-height: 85vh;
             display: flex; align-items: center;
         }
         
@@ -67,8 +68,10 @@
         }
 
         .bubble {
-            position: absolute; bottom: -100px; background-color: rgba(255, 255, 255, 0.6);
-            border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.8);
+            position: absolute; bottom: -100px; 
+            /* Burbujas con mayor opacidad y borde definido para contraste */
+            background-color: rgba(255, 255, 255, 0.75);
+            border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 1);
             animation: float-up infinite ease-in-out;
         }
 
@@ -76,27 +79,27 @@
         @keyframes float-up {
             0% { transform: translateY(0) scale(1); opacity: 0; }
             10% { opacity: 1; }
-            90% { opacity: 0.8; }
-            100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+            90% { opacity: 0.9; }
+            100% { transform: translateY(-125vh) scale(1.6); opacity: 0; }
         }
 
-        /* Configuración individual de cada burbuja (Tamaño, posición y velocidad) */
-        .bubble:nth-child(1) { left: 10%; width: 40px; height: 40px; animation-duration: 8s; animation-delay: 0s; }
-        .bubble:nth-child(2) { left: 20%; width: 20px; height: 20px; animation-duration: 5s; animation-delay: 1s; }
-        .bubble:nth-child(3) { left: 35%; width: 50px; height: 50px; animation-duration: 10s; animation-delay: 2s; }
-        .bubble:nth-child(4) { left: 50%; width: 30px; height: 30px; animation-duration: 7s; animation-delay: 0.5s; }
-        .bubble:nth-child(5) { left: 65%; width: 60px; height: 60px; animation-duration: 12s; animation-delay: 3s; }
-        .bubble:nth-child(6) { left: 75%; width: 25px; height: 25px; animation-duration: 6s; animation-delay: 1.5s; }
-        .bubble:nth-child(7) { left: 85%; width: 45px; height: 45px; animation-duration: 9s; animation-delay: 4s; }
-        .bubble:nth-child(8) { left: 90%; width: 15px; height: 15px; animation-duration: 4s; animation-delay: 0.2s; }
-        .bubble:nth-child(9) { left: 5%; width: 35px; height: 35px; animation-duration: 8.5s; animation-delay: 2.5s; }
-        .bubble:nth-child(10) { left: 55%; width: 22px; height: 22px; animation-duration: 5.5s; animation-delay: 1.2s; }
+        /* Configuración individual de cada burbuja */
+        .bubble:nth-child(1) { left: 10%; width: 45px; height: 45px; animation-duration: 9s; animation-delay: 0s; }
+        .bubble:nth-child(2) { left: 20%; width: 25px; height: 25px; animation-duration: 6s; animation-delay: 1s; }
+        .bubble:nth-child(3) { left: 35%; width: 55px; height: 55px; animation-duration: 11s; animation-delay: 2s; }
+        .bubble:nth-child(4) { left: 50%; width: 35px; height: 35px; animation-duration: 8s; animation-delay: 0.5s; }
+        .bubble:nth-child(5) { left: 65%; width: 65px; height: 65px; animation-duration: 13s; animation-delay: 3s; }
+        .bubble:nth-child(6) { left: 75%; width: 30px; height: 30px; animation-duration: 7s; animation-delay: 1.5s; }
+        .bubble:nth-child(7) { left: 85%; width: 50px; height: 50px; animation-duration: 10s; animation-delay: 4s; }
+        .bubble:nth-child(8) { left: 92%; width: 20px; height: 20px; animation-duration: 5s; animation-delay: 0.2s; }
+        .bubble:nth-child(9) { left: 5%; width: 40px; height: 40px; animation-duration: 9.5s; animation-delay: 2.5s; }
+        .bubble:nth-child(10) { left: 58%; width: 28px; height: 28px; animation-duration: 6.5s; animation-delay: 1.2s; }
 
 
         .hero-content { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; position: relative; z-index: 2; }
         .hero-text h1 { font-family: var(--font-title); font-size: 3.8rem; color: var(--dark-text); line-height: 1.1; margin-bottom: 20px; }
         .hero-text h1 span { color: var(--primary); }
-        .hero-text p { font-size: 1.2rem; margin-bottom: 35px; }
+        .hero-text p { font-size: 1.25rem; margin-bottom: 35px; color: #1E293B;} /* Texto ligeramente más oscuro para lectura */
         
         .btn-primary { 
             display: inline-flex; align-items: center; gap: 10px; background-color: var(--primary); 
